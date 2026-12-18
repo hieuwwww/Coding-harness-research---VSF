@@ -1,0 +1,17 @@
+# Tiến độ nhóm
+
+Trạng thái từng ô: Chưa bắt đầu → Đang làm → Chờ kiểm tra → Cần sửa hoặc Đã duyệt. Để trống khi chưa phân công. Ghi ngày và lý do nếu bị chặn.
+
+| Harness | Form | Nguồn | Ma trận | E01–E05 | Review | Ngày / vướng mắc |
+|---|---|---|---|---|---|---|
+| Claude Code | | | | | | |
+| Codex CLI | | | | | | |
+| Antigravity CLI | | | | | | |
+| OpenCode | | | | | | |
+| Hermes Agent | | | | | | |
+| GitHub Copilot CLI | | | | | | |
+
+- [ ] Chốt cấu hình và thời điểm thu thập.
+- [ ] Duyệt sáu hồ sơ và ghi nhận các ô ND.
+- [ ] Kiểm tra RQ1–RQ4 với nguồn và phạm vi thực tế.
+- [ ] Duyệt slide và diễn tập đủ 15 phút.
