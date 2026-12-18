@@ -6,7 +6,7 @@ Khảo sát / năm: … · Câu hỏi nguyên văn: … · Đối tượng: … 
 
 | Nhãn gốc | Harness và giao diện tương ứng | Số chọn | Mẫu số | % | Đủ điều kiện so sánh? Vì sao? |
 |---|---|---|---|---|---|
-| | | | | | |
+| Open Code | Sản phẩm, không tách CLI/V2 | 1.662 | 12.255 | 13,6% | Chỉ đối chiếu ở cấp sản phẩm, Stack Overflow 2026 → AI coding agents → Used, 12 tháng qua. S026 |
 
 Thêm một dòng mỗi lựa chọn. Vẽ cột ngang từ 0 cho các tỷ lệ cùng mẫu số và phạm vi. Ghi riêng sản phẩm không có lựa chọn tương ứng; không suy từ tên thương hiệu sang CLI.
 
