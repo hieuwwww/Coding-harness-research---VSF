@@ -20,12 +20,34 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S016 | Anomaly | [Troubleshooting](https://opencode.ai/docs/troubleshooting/) | V2 | 2026-12-18 | Background service | RQ2 | |
 | S017 | Anomaly | [Console](https://opencode.ai/docs/zen/) | V2 | 2026-12-18 | Pricing | OpenCode | |
 | S018 | Anomaly | [Go](https://opencode.ai/docs/go/) | V2 | 2026-12-18 | Plans, Usage limits, Privacy | OpenCode | |
-| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-18 | complete=true, settings, finished, opencode-2.2.7 | E01–E05 | |
+| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-18 | complete=true, settings, finished, opencode-2.2.7 và codex | E01–E05 | |
 | S020 | FrontierHarness | [Summary](https://frontierharness.org/api/summary) | v1.1 | 2026-12-18 | study.about: chấm điểm và giá Harbor hoặc ước tính | RQ3–4 | |
 | S021 | FrontierHarness | [Tổng hợp lượt](https://frontierharness.org/js/live.js) | v1.1 | 2026-12-18 | runSec, pass_rate, tokens | RQ3–4 | |
 | S022 | FrontierHarness | [Leaderboard](https://frontierharness.org/js/leaderboard.js) | v1.1 | 2026-12-18 | quality: Pass rate | RQ3 | |
-| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | Chọn model theo EID, OpenCode 2.2.7 | E01–E05 | |
-| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Open Code, tất cả người trả lời câu hỏi | RQ1 | |
+| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7 và Codex CLI | E01–E05 | |
+| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Open Code và OpenAI Codex, tất cả người trả lời câu hỏi | RQ1 | |
 | S027 | Anomaly | [LICENSE](https://raw.githubusercontent.com/anomalyco/opencode/v2.2.7/LICENSE) | v2.2.7 | 2026-12-18 | MIT | OpenCode | |
+| S028 | OpenAI | [README](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/README.md) | rust-v0.164.0 | 2026-12-18 | Quickstart, ChatGPT, API key, IDE, Web | Codex CLI | |
+| S029 | OpenAI | [LICENSE](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/LICENSE) | rust-v0.164.0 | 2026-12-18 | Apache License 2.0 | Codex CLI | |
+| S030 | OpenAI | [Codex CLI](https://developers.openai.com/codex/cli/) | Hiện hành | 2026-12-18 | Local repository, /model, /review | Codex CLI | |
+| S031 | OpenAI | [Developer commands](https://developers.openai.com/codex/cli/reference/) | Hiện hành | 2026-12-18 | --oss, --local-provider, /plan, /compact, /diff | Codex CLI | |
+| S032 | OpenAI | [Advanced configuration](https://developers.openai.com/codex/config-advanced/) | Hiện hành | 2026-12-18 | model_providers, base_url, env_key, wire_api | Codex CLI | |
+| S033 | OpenAI | [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) | 2026-01-23 | 2026-12-18 | The agent loop, cat README.md, auto_compact_limit | Codex CLI | |
+| S034 | OpenAI | [Subagents](https://developers.openai.com/codex/subagents/) | Hiện hành | 2026-12-18 | Availability, parallel agents, tokens | Codex CLI | |
+| S035 | OpenAI | [Model Context Protocol](https://developers.openai.com/codex/mcp/) | Hiện hành | 2026-12-18 | Configure with the CLI | Codex CLI | |
+| S036 | OpenAI | [Custom instructions](https://developers.openai.com/codex/guides/agents-md/) | Hiện hành | 2026-12-18 | Project scope, AGENTS.md | Codex CLI | |
+| S037 | OpenAI | [Build skills](https://developers.openai.com/codex/skills/) | Hiện hành | 2026-12-18 | SKILL.md, selective loading | Codex CLI | |
+| S038 | OpenAI | [Hooks](https://developers.openai.com/codex/hooks/) | Hiện hành | 2026-12-18 | During a turn, PreToolUse, PostToolUse | Codex CLI | |
+| S039 | OpenAI | [Codex SDK](https://developers.openai.com/codex/sdk/) | Hiện hành | 2026-12-18 | TypeScript usage | Codex CLI | |
+| S040 | OpenAI | [Non-interactive mode](https://developers.openai.com/codex/noninteractive/) | Hiện hành | 2026-12-18 | codex exec, scripts and CI | Codex CLI | |
+| S041 | OpenAI | [Agent approvals & security](https://developers.openai.com/codex/agent-approvals-security/) | Hiện hành | 2026-12-18 | Auto preset, read-only, network access | Codex CLI | |
+| S042 | OpenAI | [Backtracking](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/codex-rs/tui/src/app_backtrack.rs) | rust-v0.164.0 | 2026-12-18 | app_backtrack.rs, chú thích đầu file, Esc và Enter | Codex CLI | |
+| S043 | OpenAI | [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | Hiện hành | 2026-12-18 | Data controls, FAQ về model | Codex CLI | |
+| S044 | OpenAI | [API data controls](https://developers.openai.com/api/docs/guides/your-data/) | Hiện hành | 2026-12-18 | Training, abuse monitoring logs | Codex CLI | |
+| S045 | OpenAI | [Pricing](https://developers.openai.com/codex/pricing/) | Hiện hành | 2026-12-18 | Plus, Pro, allowance, credits, API-key billing | Codex CLI | |
+| S046 | FrontierHarness | [Leaderboard · glm-5.3](https://frontierharness.org/leaderboard/v1.1/glm-5.3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E02 | |
+| S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E03 | |
+| S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E04 | |
+| S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E05 | |
 
 [Quy tắc trích dẫn](citation-guidelines.md) · [Danh mục benchmark](../03-benchmarks/experiments.md)

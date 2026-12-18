@@ -5,7 +5,7 @@ Mỗi người phụ trách một hồ sơ và năm dòng E01–E05 trong [bản
 | Hồ sơ | Người phụ trách | Reviewer | Hạn YYYY-MM-DD |
 |---|---|---|---|
 | [Claude Code](../02-harnesses/claude-code.md) | | | |
-| [Codex CLI](../02-harnesses/codex.md) | | | |
+| [Codex CLI](../02-harnesses/codex.md) | pnt2504 | | |
 | [Antigravity CLI](../02-harnesses/antigravity.md) | | | |
 | [OpenCode](../02-harnesses/opencode.md) | | | |
 | [Hermes Agent](../02-harnesses/hermes-agent.md) | | | |

@@ -4,14 +4,14 @@ Mở hồ sơ từ tên cột. Mô tả ngắn cơ chế hoặc dùng `✓` mặ
 
 | Tiêu chí | [Claude Code](../02-harnesses/claude-code.md) | [Codex CLI](../02-harnesses/codex.md) | [Antigravity CLI](../02-harnesses/antigravity.md) | [OpenCode](../02-harnesses/opencode.md) | [Hermes Agent](../02-harnesses/hermes-agent.md) | [GitHub Copilot CLI](../02-harnesses/github-copilot.md) |
 |---|---|---|---|---|---|---|
-| Phiên bản | | | | Docs V2; benchmark 2.2.7 S001, S019 | | |
-| Agent loop / tự kiểm tra | | | | Plan / Build; test qua shell S003, S004 | | |
-| Index / search / đọc file | | | | glob, grep, read; index ngữ nghĩa ND S004 | | |
-| Context / nén | | | | Tóm tắt phần cũ, giữ phần gần nhất S005 | | |
-| Multi-agent / chạy nền | | | | Session con chạy nền S003 | | |
-| MCP | | | | C: kết nối MCP server S010 | | |
-| Project instructions | | | | AGENTS.md theo thư mục S008 | | |
-| Skills / hooks | | | | SKILL.md; hooks qua plugin S009, S011 | | |
-| SDK / headless | | | | @opencode/sdk và opencode run S012, S002 | | |
-| Quyền / sandbox | | | | allow/ask/deny; sandbox mặc định ND S003, S006 | | |
-| Hoàn tác / dữ liệu | | | | /undo; Go lưu theo model S007, S018 | | |
+| Phiên bản | | Docs hiện hành, benchmark 0.164.0+baseten-catalog.1 S019, S030 | | Docs V2; benchmark 2.2.7 S001, S019 | | |
+| Agent loop / tự kiểm tra | | /plan, gọi tool và đọc kết quả, test qua shell S030, S031, S033 | | Plan / Build; test qua shell S003, S004 | | |
+| Index / search / đọc file | | Tìm và đọc qua shell, index ngữ nghĩa ND S030, S033 | | glob, grep, read; index ngữ nghĩa ND S004 | | |
+| Context / nén | | Tự nén theo ngưỡng hoặc /compact S031, S033 | | Tóm tắt phần cũ, giữ phần gần nhất S005 | | |
+| Multi-agent / chạy nền | | ✓ Subagent song song ở bản hiện hành S034 | | Session con chạy nền S003 | | |
+| MCP | | C: codex mcp add S035 | | C: kết nối MCP server S010 | | |
+| Project instructions | | ✓ AGENTS.md từ gốc đến thư mục làm việc S036 | | AGENTS.md theo thư mục S008 | | |
+| Skills / hooks | | SKILL.md, C: hooks trước/sau tool S037, S038 | | SKILL.md; hooks qua plugin S009, S011 | | |
+| SDK / headless | | @openai/codex-sdk và codex exec S039, S040 | | @opencode/sdk và opencode run S012, S002 | | |
+| Quyền / sandbox | | Auto: workspace-write, on-request. Có read-only S041 | | allow/ask/deny; sandbox mặc định ND S003, S006 | | |
+| Hoàn tác / dữ liệu | | Quay lại prompt, khôi phục file ND. ChatGPT theo thiết lập, API mặc định không huấn luyện S042–S044 | | /undo; Go lưu theo model S007, S018 | | |
