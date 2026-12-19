@@ -20,5 +20,9 @@ Thêm một dòng cho mỗi ngoại lệ. Ghi rõ kết luận nào phải thu h
 | RQ4 / Claude Code | S019 | Có 4 lượt timeout ghi 0 USD: E02 ba lượt (`7oDWHmG` có 87.632 token), E03 một lượt | Giữ giá trị công bố; trung bình giá có thể thấp hơn thực tế | Đối chiếu log Harbor | |
 | RQ3–4 / Claude Code | S068, S069 | Claude Code chạy model ngoài Anthropic trên Baseten qua proxy LiteLLM, effort `max` | Kết quả không đại diện cho Claude Code dùng model Claude | Tìm benchmark chạy với model Claude nếu cần kết luận này | |
 | RQ1 / Claude Code | S026 | “Claude Code” gộp các giao diện (CLI, IDE, desktop, web) | Tỷ lệ riêng CLI là ND | Tìm khảo sát tách CLI | |
+| RQ1 / Hermes Agent | S026 | Hermes vắng trong 33 nhãn Used | Tỷ lệ sử dụng ND | Tìm khảo sát có lựa chọn Hermes | trandinhnhatminh1452 |
+| RQ2 / Hermes Agent | S068, S080–S081 | Cấu hình đo tắt memory, hồ sơ người dùng và checkpoint, bật `--yolo` | Điểm đo không cho biết tác dụng của ghi nhớ xuyên phiên hay duyệt lệnh thủ công | Phân biệt cấu hình đo và tính năng CLI | trandinhnhatminh1452 |
+| RQ3–4 / Hermes Agent | S019, S021–S022 | E01–E05 có 160, 148, 158, 151, 156 pass thô. Sau kiểm tra `lookup` còn 155, 143, 151, 151, 143 | Tạm loại khỏi xếp hạng với dòng dùng pass thô. Số pass cũng ảnh hưởng USD/pass | Đối chiếu quy tắc `HACKED = "fail"` cho mọi harness trước khi tổng hợp | trandinhnhatminh1452 |
+| RQ4 / Hermes Agent | S019–S021 | E01–E05 thiếu lần lượt 9, 29, 25, 2, 5 cặp token và 7, 1, 2, 0, 1 giá API. E03 giữ 0 USD do feed ghi cho `2QgBb8U` | Trung bình theo mẫu có dữ liệu. Chỉ E04 đủ giá để tính USD/pass | Kiểm tra giá từng lượt với Harbor. Feed ghi giá Baseten kiểm tra 2026-10-29, nguồn giá từng lượt ND | trandinhnhatminh1452 |
 
 Kiểm tra độ phủ khảo sát, lệch phiên bản, cấu hình không đồng nhất, lượt lỗi hạ tầng và biến động giá. Câu hỏi ngoài phạm vi: độ ổn định qua nhiều lần chạy, chất lượng mã sau khi qua test, mức tự chủ và hiệu quả trên repo lớn.
