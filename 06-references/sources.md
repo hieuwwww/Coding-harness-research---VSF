@@ -20,12 +20,12 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S016 | Anomaly | [Troubleshooting](https://opencode.ai/docs/troubleshooting/) | V2 | 2026-12-18 | Background service | RQ2 | |
 | S017 | Anomaly | [Console](https://opencode.ai/docs/zen/) | V2 | 2026-12-18 | Pricing | OpenCode | |
 | S018 | Anomaly | [Go](https://opencode.ai/docs/go/) | V2 | 2026-12-18 | Plans, Usage limits, Privacy | OpenCode | |
-| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | OpenCode/Codex 2026-12-18; complete=true, settings, finished, opencode-2.2.7, antigravity-cli 1.4.6, codex và hermes 0.22.5 | E01–E05 | |
+| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | OpenCode/Codex 2026-12-18. complete=true, settings, finished, opencode-2.2.7, antigravity-cli 1.4.6, codex, claude-code 2.1.308 và hermes 0.22.5 | E01–E05 | |
 | S020 | FrontierHarness | [Summary](https://frontierharness.org/api/summary) | v1.1 | 2026-12-18 | study.about: chấm điểm và giá Harbor hoặc ước tính | RQ3–4 | |
 | S021 | FrontierHarness | [Tổng hợp lượt](https://frontierharness.org/js/live.js) | v1.1 | 2026-12-18 | runSec, pass_rate, tokens. Hermes đối chiếu 2026-12-19: build(), HACKED và lookup | RQ3–4 | |
 | S022 | FrontierHarness | [Leaderboard](https://frontierharness.org/js/leaderboard.js) | v1.1 | 2026-12-18 | quality: Pass rate | RQ3 | |
-| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7, Codex CLI và Hermes Agent | E01–E05 | |
-| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Open Code và OpenAI Codex, Google Antigravity, tất cả người trả lời câu hỏi. 2026-12-19: 33 nhãn, thiếu Hermes Agent | RQ1 | |
+| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7, Codex CLI, Claude Code và Hermes Agent | E01–E05 | |
+| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Claude Code, Open Code, OpenAI Codex và Google Antigravity, tất cả người trả lời câu hỏi. Đối chiếu ngày 2026-12-19 có 33 nhãn, thiếu Hermes Agent | RQ1 | |
 | S027 | Anomaly | [LICENSE](https://raw.githubusercontent.com/anomalyco/opencode/v2.2.7/LICENSE) | v2.2.7 | 2026-12-18 | MIT | OpenCode | |
 | S028 | OpenAI | [README](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/README.md) | rust-v0.164.0 | 2026-12-18 | Quickstart, ChatGPT, API key, IDE, Web | Codex CLI | |
 | S029 | OpenAI | [LICENSE](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/LICENSE) | rust-v0.164.0 | 2026-12-18 | Apache License 2.0 | Codex CLI | |
@@ -45,10 +45,10 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S043 | OpenAI | [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | Hiện hành | 2026-12-18 | Data controls, FAQ về model | Codex CLI | |
 | S044 | OpenAI | [API data controls](https://developers.openai.com/api/docs/guides/your-data/) | Hiện hành | 2026-12-18 | Training, abuse monitoring logs | Codex CLI | |
 | S045 | OpenAI | [Pricing](https://developers.openai.com/codex/pricing/) | Hiện hành | 2026-12-18 | Plus, Pro, allowance, credits, API-key billing | Codex CLI | |
-| S046 | FrontierHarness | [Leaderboard · glm-5.3](https://frontierharness.org/leaderboard/v1.1/glm-5.3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate. Hermes 2026-12-19 | E02 | |
-| S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate. Hermes 2026-12-19 | E03 | |
-| S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate. Hermes 2026-12-19 | E04 | |
-| S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate. Hermes 2026-12-19 | E05 | |
+| S046 | FrontierHarness | [Leaderboard · glm-5.3](https://frontierharness.org/leaderboard/v1.1/glm-5.3/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate. Hermes đối chiếu ngày 2026-12-19 | E02 | |
+| S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate. Hermes đối chiếu ngày 2026-12-19 | E03 | |
+| S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate. Hermes đối chiếu ngày 2026-12-19 | E04 | |
+| S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate. Hermes đối chiếu ngày 2026-12-19 | E05 | |
 | S050 | Google | [Introducing Google Antigravity CLI](https://antigravity.google/blog/introducing-google-antigravity-cli/) | Giới thiệu | 2026-12-19 | Shared harness | Antigravity / RQ2–4 | |
 | S051 | Google | [CLI changelog](https://antigravity.google/docs/changelog/?tab=cli) | 1.4.6 (2026-10-23), các bản sau | 2026-12-19 | v1.4.6, v1.5.5, v1.5.14, v1.5.19 | Antigravity / RQ2–4 | |
 | S052 | Google | [Choose a model](https://antigravity.google/docs/models/) | Hiện hành | 2026-12-19 | Reasoning model, Orchestrator | Antigravity / RQ2–4 | |
@@ -82,24 +82,49 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S080 | Nous Research | [Security](https://github.com/NousResearch/hermes-agent/blob/bf0203a794a07aac3ff764972ab9087baa4e4f4e/website/docs/user-guide/security.md) | bf0203a7 · 0.22.5 | 2026-12-19 | Dangerous Command Approval, --yolo, container và quyền mạng | Hermes / RQ2 | |
 | S081 | Nous Research | [Checkpoints and rollback](https://github.com/NousResearch/hermes-agent/blob/bf0203a794a07aac3ff764972ab9087baa4e4f4e/website/docs/user-guide/checkpoints-and-rollback.md) | bf0203a7 · 0.22.5 | 2026-12-19 | Bật checkpoint và phục hồi bằng /rollback | Hermes / RQ2 | |
 | S082 | Nous Research | [Nous Portal](https://portal.nousresearch.com/cloud) | Giá tại ngày truy cập | 2026-12-19 | Bảng Free, Plus, Super, Ultra, Usage và Cloud hosting | Hermes / mục 5 | |
-| S083 | GitHub | [Copilot CLI license](https://github.com/github/copilot-cli/blob/main/LICENSE.md) | Hiện hành | 2026-12-19 | License grant, redistribution, derivative works | Copilot CLI / RQ2 | |
-| S084 | GitHub | [Copilot CLI overview](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) | Hiện hành | 2026-12-19 | Surfaces, modes, platforms, capabilities | Copilot CLI / RQ2 | |
-| S085 | GitHub | [Choosing a model in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model) | Hiện hành | 2026-12-19 | Model picker, plan and organization limits | Copilot CLI / RQ2 | |
-| S086 | GitHub | [Adding LLM models to Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models) | Hiện hành | 2026-12-19 | Custom providers, Ollama, model requirements | Copilot CLI / RQ2 | |
-| S087 | GitHub | [Using Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview) | Hiện hành | 2026-12-19 | Ask/execute, Plan, Autopilot, subagents, GitHub MCP | Copilot CLI / RQ2 | |
-| S088 | GitHub | [Custom instructions for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) | Hiện hành | 2026-12-19 | `copilot-instructions.md`, `AGENTS.md`, modular instructions | Copilot CLI / RQ2 | |
-| S089 | GitHub | [MCP servers for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | Hiện hành | 2026-12-19 | Built-in GitHub MCP, workspace/user configuration | Copilot CLI / RQ2 | |
-| S090 | GitHub | [Agent skills for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | Hiện hành | 2026-12-19 | `SKILL.md`, project and personal locations | Copilot CLI / RQ2 | |
-| S091 | GitHub | [Hooks for GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/hooks) | Hiện hành | 2026-12-19 | CLI hooks, `.github/hooks/*.json`, events | Copilot CLI / RQ2 | |
-| S092 | GitHub | [Configure Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli) | Hiện hành | 2026-12-19 | Trusted folders, tool permissions, telemetry | Copilot CLI / RQ2 | |
-| S093 | GitHub | [Local sandboxing for Copilot](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) | Hiện hành | 2026-12-19 | Filesystem, network, credentials, OS support | Copilot CLI / RQ2 | |
-| S094 | GitHub | [Copilot session data](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data) | Hiện hành | 2026-12-19 | Local storage, sync, deletion, session history | Copilot CLI / RQ2 | |
-| S095 | GitHub | [Copilot plans](https://docs.github.com/en/copilot/get-started/plans) | Hiện hành | 2026-12-19 | USD prices, AI Credits, allowance and overage | Copilot CLI / mục 5 | |
-| S096 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | `copilot-cli` 1.0.103; E01–E05, models, outcomes and metric fields | Copilot CLI / E01–E05 | |
-| S097 | GitHub | [Copilot SDK backend setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/backend-services) | Hiện hành | 2026-12-19 | `@github/copilot-sdk`, headless server, CI/backend | Copilot CLI / RQ2 | |
-| S098 | GitHub | [Individual Copilot data policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies) | Hiện hành | 2026-12-19 | Individual-plan training setting; Business/Enterprise distinction | Copilot CLI / RQ2 | |
-| S099 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-19 | Used: GitHub Copilot 7,196/12,255; question and respondent count | RQ1 / Copilot CLI | |
-| S100 | GitHub | [LSP servers for Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/lsp-servers) | Hiện hành | 2026-12-19 | LSP code navigation, workspace symbols, optional configuration | Copilot CLI / RQ2 | |
-| S101 | GitHub | [Plugins for GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/plugins) | Hiện hành | 2026-12-19 | Plugin components and Copilot CLI support | Copilot CLI / RQ2 | |
+| S083 | FrontierHarness | [README repo eval](https://github.com/frontier-harness-eval/eval/blob/84a2978/README.md) | v1.1 · commit 84a2978 | 2026-12-19 | Full results, Baseten suite, Methodology | Claude Code, E01–E05 | |
+| S084 | FrontierHarness | [Cấu hình suite Baseten](https://github.com/frontier-harness-eval/eval/blob/84a2978/suites/baseten-eval.json) | v1.1 · commit 84a2978 | 2026-12-19 | Agent claude-code: version 2.1.308, ANTHROPIC_BASE_URL | Claude Code, E01–E05 | |
+| S085 | Anthropic | [Overview](https://code.claude.com/docs/en/overview) | Hiện hành | 2026-12-19 | Get started, các giao diện và tài khoản | Claude Code | |
+| S086 | Anthropic | [LICENSE](https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md) | Hiện hành | 2026-12-19 | All rights reserved, Commercial Terms | Claude Code | |
+| S087 | Anthropic | [Third-party integrations](https://code.claude.com/docs/en/third-party-integrations) | Hiện hành | 2026-12-19 | Bảng so sánh provider | Claude Code | |
+| S088 | Anthropic | [LLM gateways](https://code.claude.com/docs/en/llm-gateway) | Hiện hành | 2026-12-19 | Không hỗ trợ model ngoài Claude | Claude Code | |
+| S089 | Anthropic | [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) | Hiện hành | 2026-12-19 | Agentic loop, Tools, When context fills up, Permissions | Claude Code | |
+| S090 | Anthropic | [Permission modes](https://code.claude.com/docs/en/permission-modes) | Hiện hành | 2026-12-19 | Bảng chế độ, Which mode a session starts in | Claude Code | |
+| S091 | Anthropic | [Large codebases](https://code.claude.com/docs/en/large-codebases) | Hiện hành | 2026-12-19 | MCP servers: code search, RAG index | Claude Code | |
+| S092 | Anthropic | [Subagents](https://code.claude.com/docs/en/sub-agents) | Hiện hành | 2026-12-19 | Context riêng, foreground/background | Claude Code | |
+| S093 | Anthropic | [Agent teams](https://code.claude.com/docs/en/agent-teams) | Hiện hành | 2026-12-19 | Experimental, disabled by default | Claude Code | |
+| S094 | Anthropic | [Memory](https://code.claude.com/docs/en/memory) | Hiện hành | 2026-12-19 | CLAUDE.md, AGENTS.md | Claude Code | |
+| S095 | Anthropic | [Skills](https://code.claude.com/docs/en/skills) | Hiện hành | 2026-12-19 | SKILL.md | Claude Code | |
+| S096 | Anthropic | [Hooks](https://code.claude.com/docs/en/hooks) | Hiện hành | 2026-12-19 | PreToolUse, PostToolUse | Claude Code | |
+| S097 | Anthropic | [MCP](https://code.claude.com/docs/en/mcp) | Hiện hành | 2026-12-19 | claude mcp add | Claude Code | |
+| S098 | Anthropic | [Plugins](https://code.claude.com/docs/en/plugins/overview) | Hiện hành | 2026-12-19 | Plugins overview | Claude Code | |
+| S099 | Anthropic | [Headless và Agent SDK](https://code.claude.com/docs/en/headless) | Hiện hành | 2026-12-19 | claude -p, Python, TypeScript | Claude Code | |
+| S100 | Anthropic | [GitHub Actions](https://code.claude.com/docs/en/github-actions) | Hiện hành | 2026-12-19 | claude-code-action | Claude Code | |
+| S101 | Anthropic | [Security](https://code.claude.com/docs/en/security) | Hiện hành | 2026-12-19 | Manual mode, read-only commands | Claude Code | |
+| S102 | Anthropic | [Sandboxing](https://code.claude.com/docs/en/sandboxing) | Hiện hành | 2026-12-19 | Mặc định tắt, phạm vi, cảnh báo | Claude Code | |
+| S103 | Anthropic | [Checkpointing](https://code.claude.com/docs/en/checkpointing) | Hiện hành | 2026-12-19 | Rewind, Limitations | Claude Code | |
+| S104 | Anthropic | [Data usage](https://code.claude.com/docs/en/data-usage) | Hiện hành | 2026-12-19 | Data training policy, Data retention | Claude Code | |
+| S105 | Anthropic | [Pricing](https://claude.com/pricing) | Hiện hành | 2026-12-19 | Individual, Team & Enterprise | Claude Code | |
+| S106 | Anthropic | [API pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Hiện hành | 2026-12-19 | Opus 5.5, Sonnet 5.5 | Claude Code | |
+| S107 | Anthropic | [Costs](https://code.claude.com/docs/en/costs) | Hiện hành | 2026-12-19 | Chi phí trung bình, usage credits | Claude Code | |
 
+| S108 | GitHub | [Copilot CLI license](https://github.com/github/copilot-cli/blob/main/LICENSE.md) | Hiện hành | 2026-12-19 | License grant, redistribution, derivative works | Copilot CLI / RQ2 | |
+| S109 | GitHub | [Copilot CLI overview](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) | Hiện hành | 2026-12-19 | Surfaces, modes, platforms, capabilities | Copilot CLI / RQ2 | |
+| S110 | GitHub | [Choosing a model in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model) | Hiện hành | 2026-12-19 | Model picker, plan and organization limits | Copilot CLI / RQ2 | |
+| S111 | GitHub | [Adding LLM models to Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models) | Hiện hành | 2026-12-19 | Custom providers, Ollama, model requirements | Copilot CLI / RQ2 | |
+| S112 | GitHub | [Using Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview) | Hiện hành | 2026-12-19 | Ask/execute, Plan, Autopilot, subagents, GitHub MCP | Copilot CLI / RQ2 | |
+| S113 | GitHub | [Custom instructions for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) | Hiện hành | 2026-12-19 | `copilot-instructions.md`, `AGENTS.md`, modular instructions | Copilot CLI / RQ2 | |
+| S114 | GitHub | [MCP servers for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | Hiện hành | 2026-12-19 | Built-in GitHub MCP, workspace/user configuration | Copilot CLI / RQ2 | |
+| S115 | GitHub | [Agent skills for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | Hiện hành | 2026-12-19 | `SKILL.md`, project and personal locations | Copilot CLI / RQ2 | |
+| S116 | GitHub | [Hooks for GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/hooks) | Hiện hành | 2026-12-19 | CLI hooks, `.github/hooks/*.json`, events | Copilot CLI / RQ2 | |
+| S117 | GitHub | [Configure Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli) | Hiện hành | 2026-12-19 | Trusted folders, tool permissions, telemetry | Copilot CLI / RQ2 | |
+| S118 | GitHub | [Local sandboxing for Copilot](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) | Hiện hành | 2026-12-19 | Filesystem, network, credentials, OS support | Copilot CLI / RQ2 | |
+| S119 | GitHub | [Copilot session data](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data) | Hiện hành | 2026-12-19 | Local storage, sync, deletion, session history | Copilot CLI / RQ2 | |
+| S120 | GitHub | [Copilot plans](https://docs.github.com/en/copilot/get-started/plans) | Hiện hành | 2026-12-19 | USD prices, AI Credits, allowance and overage | Copilot CLI / mục 5 | |
+| S121 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | `copilot-cli` 1.0.103; E01–E05, models, outcomes and metric fields | Copilot CLI / E01–E05 | |
+| S122 | GitHub | [Copilot SDK backend setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/backend-services) | Hiện hành | 2026-12-19 | `@github/copilot-sdk`, headless server, CI/backend | Copilot CLI / RQ2 | |
+| S123 | GitHub | [Individual Copilot data policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies) | Hiện hành | 2026-12-19 | Individual-plan training setting; Business/Enterprise distinction | Copilot CLI / RQ2 | |
+| S124 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-19 | Used: GitHub Copilot 7,196/12,255; question and respondent count | RQ1 / Copilot CLI | |
+| S125 | GitHub | [LSP servers for Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/lsp-servers) | Hiện hành | 2026-12-19 | LSP code navigation, workspace symbols, optional configuration | Copilot CLI / RQ2 | |
+| S126 | GitHub | [Plugins for GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/plugins) | Hiện hành | 2026-12-19 | Plugin components and Copilot CLI support | Copilot CLI / RQ2 | |
 [Quy tắc trích dẫn](citation-guidelines.md) · [Danh mục benchmark](../03-benchmarks/experiments.md)
