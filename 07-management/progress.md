@@ -6,7 +6,7 @@ Trạng thái từng ô: Chưa bắt đầu → Đang làm → Chờ kiểm tra 
 |---|---|---|---|---|---|---|
 | Claude Code | | | | | | |
 | Codex CLI | Chờ kiểm tra | Chờ kiểm tra | Chờ kiểm tra | 5/5 · Chờ kiểm tra | Chưa phân công | 2026-12-18 · Đã tự rà soát, xem [ngoại lệ](../01-research-design/limitations.md) |
-| Antigravity CLI | | | | | | |
+| Antigravity CLI | Chờ kiểm tra | Chờ kiểm tra | Chờ kiểm tra | 5/5 · Chờ kiểm tra | Chưa phân công | 2026-12-19 · [Hạn chế](../01-research-design/limitations.md) |
 | OpenCode | Chờ kiểm tra | Chờ kiểm tra | Chờ kiểm tra | 5/5 · Chờ kiểm tra | Chưa phân công | 2026-12-18 · Xem [ngoại lệ](../01-research-design/limitations.md) |
 | Hermes Agent | | | | | | |
 | GitHub Copilot CLI | | | | | | |

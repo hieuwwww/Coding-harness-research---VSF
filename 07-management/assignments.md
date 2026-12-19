@@ -6,7 +6,7 @@ Mỗi người phụ trách một hồ sơ và năm dòng E01–E05 trong [bản
 |---|---|---|---|
 | [Claude Code](../02-harnesses/claude-code.md) | | | |
 | [Codex CLI](../02-harnesses/codex.md) | pnt2504 | | |
-| [Antigravity CLI](../02-harnesses/antigravity.md) | | | |
+| [Antigravity CLI](../02-harnesses/antigravity.md) | Huy (huyvu-03) | | |
 | [OpenCode](../02-harnesses/opencode.md) | | | |
 | [Hermes Agent](../02-harnesses/hermes-agent.md) | | | |
 | [GitHub Copilot CLI](../02-harnesses/github-copilot.md) | | | |
