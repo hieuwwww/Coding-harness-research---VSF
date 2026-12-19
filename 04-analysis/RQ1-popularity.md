@@ -8,7 +8,7 @@ Khảo sát / năm: … · Câu hỏi nguyên văn: … · Đối tượng: … 
 |---|---|---|---|---|---|
 | Open Code | Sản phẩm, không tách CLI/V2 | 1.662 | 12.255 | 13,6% | Chỉ đối chiếu ở cấp sản phẩm, Stack Overflow 2026 → AI coding agents → Used, 12 tháng qua. S026 |
 | Google Antigravity | Sản phẩm, không tách CLI/1.4.6 | 1.956 | 12.255 | 16,0% | Chỉ đối chiếu ở cấp sản phẩm, cùng mẫu Stack Overflow 2026 → AI coding agents → Used, 12 tháng qua. S026 |
-| GitHub Copilot | Sản phẩm, không tách CLI | 7.196 | 12.255 | 58,7% | Chỉ so sánh ở cấp sản phẩm; không suy ra tỷ lệ riêng Copilot CLI. Stack Overflow 2026 → AI coding agents → Used, 12 tháng qua. S099 · Đã xác thực |
+| GitHub Copilot | Sản phẩm, không tách CLI | 7.196 | 12.255 | 58,7% | Chỉ so sánh ở cấp sản phẩm; không suy ra tỷ lệ riêng Copilot CLI. Stack Overflow 2026 → AI coding agents → Used, 12 tháng qua. S124 · Đã xác thực |
 
 **Hermes Agent · ND (S026).** Trong 33 nhãn ở mục Used, khảo sát không tách Hermes Agent. Không thể suy ra số người dùng Hermes trong 12.255 người trả lời. Loại khỏi biểu đồ tỷ lệ sử dụng.
 
