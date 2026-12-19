@@ -1,41 +1,42 @@
 # Hồ sơ: GitHub Copilot CLI
 
-Người điền: … · Reviewer: … · Giao diện / phiên bản: … · Ngày truy cập: …
+Người điền: chưa ghi · Reviewer: chưa phân công · Giao diện / phiên bản: Copilot CLI 1.0.103 trong benchmark; tài liệu CLI hiện hành · Ngày truy cập: 2026-12-19
 
-Giới hạn khoảng một trang. Sau mỗi ý ghi **Snnn + trạng thái** theo [quy tắc](../06-references/citation-guidelines.md). Thêm URL vào [sổ nguồn](../06-references/sources.md).
+Mục 1–6 đã tra cứu theo tài liệu GitHub hiện hành và Stack Overflow 2026. Dữ liệu benchmark lấy từ feed v1.1.0, bản CLI 1.0.103; E01 và E03 có một lượt pass mang cờ `lookup`, chờ reviewer xác nhận cách chấm. S083–S101.
 
 ## 1. Tổng quan
 
-- Hãng, giấy phép, mã nguồn mở/đóng, CLI/IDE/extension/cloud: …
-- Model và provider hỗ trợ, BYOK, model local, giới hạn: …
+- GitHub Copilot CLI là sản phẩm thương mại, mã nguồn đóng theo giấy phép riêng; là giao diện terminal trong hệ sinh thái Copilot, trên Linux, macOS, PowerShell và WSL. S083–S084 · đã xác thực.
+- Có model do GitHub cung cấp, tùy gói và chính sách tổ chức; người dùng có thể thêm provider cloud tương thích hoặc model local qua BYOK/Ollama. Mọi model tùy chỉnh cần streaming và tool calling. S085–S086 · đã xác thực.
 
 ## 2. Cơ chế hoạt động
 
-- Agent loop từ lập kế hoạch đến gọi tool và tự kiểm tra: …
-- Hiểu repo qua index/search/đọc file; quản lý và nén context: …
-- Multi-agent, chạy song song hoặc chạy nền: …
+- Ask/execute là chế độ mặc định; Plan hỏi rõ phạm vi và lập kế hoạch trước khi sửa; Autopilot tự xử lý nhiều bước theo quyền được cấp. Agent gọi công cụ, xem kết quả và có thể sửa/lặp lại. S084, S087 · đã xác thực.
+- Làm việc trong thư mục dự án tin cậy, dùng công cụ terminal và có thể thêm LSP để điều hướng mã. Chỉ mục ngữ nghĩa repo mặc định: ND. Khi ngữ cảnh dài, CLI tạo checkpoint khi compact; có thể resume hoặc fork session. S087, S094, S100 · đã xác thực.
+- Model có thể tự giao việc cho subagent khi thấy hữu ích; custom agents dùng tệp `.agent.md`. Không có cam kết mọi yêu cầu đều chạy song song. S087–S088 · đã xác thực.
 
 ## 3. Mở rộng
 
-- MCP, project instructions (tên file), skills, hooks, subagents: …
-- SDK, headless và tích hợp CI/CD; tính năng cần plugin: …
+- Hỗ trợ MCP (GitHub MCP có sẵn), project instructions như `.github/copilot-instructions.md`, `AGENTS.md`, skills dạng `SKILL.md`, custom agents và hooks tại `.github/hooks/*.json`. S088–S091 · đã xác thực.
+- `@github/copilot-sdk` điều khiển CLI; `copilot --headless` chạy server cho backend/CI. Plugin có thể đóng gói MCP, skills và hooks; tính năng SDK/CI không cần plugin. S090–S091, S097, S101 · đã xác thực.
 
 ## 4. An toàn và kiểm soát
 
-- Chế độ cấp quyền, sandbox, giới hạn truy cập file và mạng: …
-- Checkpoint, hoàn tác, chính sách lưu và sử dụng dữ liệu: …
+- Có duyệt thủ công, assisted permissions và Allow All; local sandbox giới hạn đường dẫn, lệnh, credentials và mạng trên hệ điều hành được hỗ trợ. Tin cậy thư mục, quyền công cụ và sandbox là các lớp kiểm soát riêng. S087, S092–S093 · đã xác thực.
+- Checkpoint/session có thể fork, rewind và resume. CLI lưu dữ liệu phiên cục bộ dưới `~/.copilot/session-state/` và mặc định đồng bộ lên tài khoản GitHub. Business/Enterprise không dùng prompt, code, output để huấn luyện; gói cá nhân có thể cho phép dùng dữ liệu theo cài đặt. S094, S098 · đã xác thực.
 
 ## 5. Chi phí
 
-- Subscription, pay-as-you-go hay API; giá, tiền tệ, kỳ tính, hạn mức và phí ngoài gói: …
+Copilot Free miễn phí; Pro 10, Pro+ 39, Max 100 USD/tháng. Business 19 và Enterprise 39 USD/người/tháng. Gói trả phí có quota GitHub AI Credits và dùng vượt quota có thể tính phí; giá model tùy model. BYOK phát sinh hóa đơn riêng tại provider. Đây là phí sản phẩm, không phải chi phí API benchmark. S086, S095 · đã xác thực.
 
 ## 6. Số liệu
 
-- Adoption: … % · Đối tượng / năm: … · Số chọn / mẫu hợp lệ: … · Câu hỏi gốc: …
-- [Bảng benchmark](../03-benchmarks/results.md): ghi EID và phiên bản tương ứng, không chép lại điểm. Khác biệt với bản đang mô tả: …
+- Adoption: **58,7% · 2026 · 7.196/12.255 ·** “Have you used any of the following coding agents or assistants in the past year?” Đây là nhãn GitHub Copilot toàn sản phẩm; khảo sát không tách CLI nên tỷ lệ riêng CLI là **ND**. S099 · Đã xác thực.
+- [E01–E05](../03-benchmarks/results.md): 1.240 lượt Copilot CLI 1.0.103, 248 lượt/model, không có lỗi hạ tầng; token và giá API thiếu ở một số lượt. Dòng benchmark giữ theo feed; E01 và E03 mỗi dòng có một lượt pass mang cờ `lookup`, chờ reviewer đối chiếu quy tắc reward-hacking trước khi tổng hợp. S019, S096 · chờ kiểm tra.
 
 ## 7. Đánh giá
 
-- Một khác biệt nổi bật và bằng chứng: …
-- 2–3 điểm mạnh: … · 2–3 điểm yếu (xét cả vendor lock-in): …
-- Phù hợp với ai, tác vụ nào, khi nào nên tránh: …
+- **Khác biệt nổi bật:** CLI tích hợp sẵn với đăng nhập/GitHub MCP và đồng bộ session trong hệ Copilot; có thể đổi qua model BYOK/local khi cần. S084, S086, S089, S094 · đã xác thực.
+- **Điểm mạnh:** chọn nhiều model; có quyền và sandbox cấu hình được; session có thể tiếp tục hoặc quay lại; SDK hỗ trợ nhúng và CI. S085–S086, S092–S093, S097 · suy đoán.
+- **Điểm yếu:** CLI đóng và phụ thuộc tài khoản/chính sách GitHub; quota theo model/gói khiến chi phí dùng agent khó đoán trước; sandbox local chỉ hoạt động trên hệ điều hành và cấu hình được hỗ trợ. S083, S092–S093, S095 · suy đoán.
+- **Phù hợp:** nhóm đã dùng GitHub/Copilot, muốn agent terminal có quy trình duyệt quyền và tùy chọn SDK. Cân nhắc giải pháp khác nếu yêu cầu kiểm toán mã nguồn CLI hoặc cần CLI model-agnostic không phụ thuộc tài khoản. S083, S085–S086, S092 · suy đoán.
