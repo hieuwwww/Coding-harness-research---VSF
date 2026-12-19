@@ -12,7 +12,7 @@
 
 **Claude Code 2.1.308** — Lọc `harnesses.id = claude-code` trong cùng feed `1xhh2cu` (tải lúc 02:59 UTC ngày 2026-12-19), cùng công thức thời gian, token và giá như hai harness trên. Khác ở cột Pass: lượt pass có `lookup > 0` (tra lời giải trên mạng hoặc gian lận khác) được tính là fail nhưng vẫn giữ trong mẫu số, đúng quy tắc của leaderboard và README. Cách này cho tỷ lệ pass khớp README ở cả 22 harness; Claude Code là 730/1.240 = 58,9%. “USD/pass theo leaderboard” ở cột cuối là số do `live.js` của leaderboard tính (chi phí trung bình mỗi task ÷ tỷ lệ pass); lượt thiếu giá không có trong trung bình, nên cột USD/pass vẫn ghi ND theo quy ước nhóm. S019–S021, S068.
 
-> **Chưa so sánh trực tiếp với dòng Codex CLI, Antigravity CLI và OpenCode.** Ba harness này chưa áp dụng quy tắc `lookup`. Xem số đối chiếu trong [hạn chế](../01-research-design/limitations.md).
+> **Chưa so sánh trực tiếp với dòng Codex CLI và OpenCode.** Hai harness này chưa áp dụng quy tắc `lookup`. Xem số đối chiếu trong [hạn chế](../01-research-design/limitations.md).
 
 | EID | Harness | Phiên bản | Hợp lệ | Infra | Pass | Điểm | s/lượt | token/lượt | USD API/lượt | n (s/token/USD) | USD/pass | Nguồn / trạng thái / ghi chú |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
