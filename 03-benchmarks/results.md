@@ -19,28 +19,28 @@
 | E01 | Antigravity CLI | 1.4.6 | 248 | 0 | 146 | 58,87% | 2202,91 | 6181885 | 0,1641 | 248/241/241 | ND | S019, S020–S023 · Đã xác thực; thiếu token và giá API 7 lượt |
 | E01 | OpenCode | 2.2.7 | 248 | 0 | 168 | 67,74% | 1627,84 | 4107675 | 0,1734 | 248/248/248 | 0,2559 | S019–S023 · Đã xác thực |
 | E01 | Hermes Agent | 0.22.5 | 248 | 0 | 155 | 62,50% | 2129,08 | 4698216 | 0,1880 | 248/239/241 | ND | S019–S022, S023 · Chờ kiểm tra · Thiếu token 9 lượt, giá API 7 lượt. S021 đổi 5/160 lượt đạt ban đầu thành trượt |
-| E01 | GitHub Copilot CLI | | | | | | | | | | | |
+| E01 | GitHub Copilot CLI | 1.0.103 | 248 | 0 | 146 | 58,87% | 2288,10 | 2830991 | 0,2807 | 248/242/245 | ND | S019, S096 · Chờ kiểm tra · Thiếu token 6 lượt, giá API 3 lượt; một lượt pass có cờ `lookup` |
 | E02 | Claude Code | | | | | | | | | | | |
 | E02 | Codex CLI | 0.164.0+baseten-catalog.1 | 248 | 0 | 144 | 58,06% | 1245,05 | 1859311 | 0,4632 | 248/247/247 | ND | S019–S022, S046 · Đã xác thực · Thiếu token và giá API ở 1 lượt |
 | E02 | Antigravity CLI | 1.4.6 | 248 | 0 | 135 | 54,44% | 2696,29 | 5560682 | 1,3059 | 248/238/245 | ND | S019, S020–S023 · Đã xác thực; thiếu token 10 lượt, giá API 3 lượt |
 | E02 | OpenCode | 2.2.7 | 248 | 0 | 129 | 52,02% | 1798,59 | 2355838 | 0,7816 | 248/238/248 | 1,5027 | S019–S023 · Đã xác thực; thiếu token 10 lượt |
 | E02 | Hermes Agent | 0.22.5 | 248 | 0 | 143 | 57,66% | 2571,83 | 2676012 | 0,9357 | 248/219/247 | ND | S019–S022, S046 · Chờ kiểm tra · Thiếu token 29 lượt, giá API 1 lượt. S021 đổi 5/148 lượt đạt ban đầu thành trượt |
-| E02 | GitHub Copilot CLI | | | | | | | | | | | |
+| E02 | GitHub Copilot CLI | 1.0.103 | 248 | 0 | 136 | 54,84% | 2336,41 | 2224309 | 0,9597 | 248/229/246 | ND | S019, S096 · Chờ kiểm tra · Thiếu token 19 lượt, giá API 2 lượt |
 | E03 | Claude Code | | | | | | | | | | | |
 | E03 | Codex CLI | 0.164.0+baseten-catalog.1 | 248 | 0 | 147 | 59,27% | 1569,16 | 2443841 | 0,1342 | 248/246/246 | ND | S019–S022, S047 · Đã xác thực · Thiếu token và giá API ở 2 lượt |
 | E03 | Antigravity CLI | 1.4.6 | 248 | 0 | 138 | 55,65% | 2435,87 | 5257180 | 0,2474 | 248/246/248 | 0,4445 | S019, S020–S023 · Đã xác thực; thiếu token 2 lượt |
 | E03 | OpenCode | 2.2.7 | 248 | 0 | 138 | 55,65% | 1994,96 | 2442796 | 0,1370 | 248/246/248 | 0,2462 | S019–S023 · Đã xác thực; thiếu token 2 lượt |
 | E03 | Hermes Agent | 0.22.5 | 248 | 0 | 151 | 60,89% | 2234,24 | 2993453 | 0,1996 | 248/223/246 | ND | S019–S022, S047 · Chờ kiểm tra · Thiếu token 25 lượt, giá API 2 lượt. S021 đổi 7/158 lượt đạt ban đầu thành trượt |
-| E03 | GitHub Copilot CLI | | | | | | | | | | | |
+| E03 | GitHub Copilot CLI | 1.0.103 | 248 | 0 | 147 | 59,27% | 2346,28 | 1659031 | 0,1771 | 248/229/245 | ND | S019, S096 · Chờ kiểm tra · Thiếu token 19 lượt, giá API 3 lượt; một lượt pass có cờ `lookup` |
 | E04 | Claude Code | | | | | | | | | | | |
 | E04 | Codex CLI | 0.164.0+baseten-catalog.1 | 248 | 0 | 158 | 63,71% | 1847,74 | 1459942 | 1,1337 | 248/248/248 | 1,7795 | S019–S022, S048 · Đã xác thực · Có 1 lượt giá 0 USD |
 | E04 | Antigravity CLI | 1.4.6 | 248 | 0 | 141 | 56,85% | 2059,66 | 2591243 | 1,5390 | 248/247/247 | ND | S019, S020–S023 · Đã xác thực; thiếu token và giá API 1 lượt |
 | E04 | OpenCode | 2.2.7 | 248 | 0 | 154 | 62,10% | 1009,94 | 1228172 | 0,9818 | 248/248/248 | 1,5811 | S019–S023 · Đã xác thực |
 | E04 | Hermes Agent | 0.22.5 | 248 | 0 | 151 | 60,89% | 1732,17 | 1363642 | 1,1088 | 248/246/248 | 1,8210 | S019–S022, S048 · Chờ kiểm tra · Thiếu token 2 lượt |
-| E04 | GitHub Copilot CLI | | | | | | | | | | | |
+| E04 | GitHub Copilot CLI | 1.0.103 | 248 | 0 | 144 | 58,06% | 2010,20 | 1484316 | 1,0442 | 248/247/247 | ND | S019, S096 · Chờ kiểm tra · Thiếu token và giá API 1 lượt |
 | E05 | Claude Code | | | | | | | | | | | |
 | E05 | Codex CLI | 0.164.0+baseten-catalog.1 | 248 | 0 | 143 | 57,66% | 1534,62 | 4308835 | 0,9774 | 248/246/246 | ND | S019–S022, S049 · Đã xác thực · Thiếu token và giá API ở 2 lượt |
 | E05 | Antigravity CLI | 1.4.6 | 248 | 0 | 126 | 50,81% | 1636,49 | 4780879 | 1,1560 | 248/246/246 | ND | S019, S020–S023 · Đã xác thực; thiếu token và giá API 2 lượt |
 | E05 | OpenCode | 2.2.7 | 248 | 0 | 157 | 63,31% | 1087,51 | 2764485 | 0,7173 | 248/247/247 | ND | S019–S023 · Đã xác thực; thiếu 1 giá API và 1 số token |
 | E05 | Hermes Agent | 0.22.5 | 248 | 0 | 143 | 57,66% | 1835,20 | 2820354 | 0,9755 | 248/243/247 | ND | S019–S022, S049 · Chờ kiểm tra · Thiếu token 5 lượt, giá API 1 lượt. S021 đổi 13/156 lượt đạt ban đầu thành trượt |
-| E05 | GitHub Copilot CLI | | | | | | | | | | | |
+| E05 | GitHub Copilot CLI | 1.0.103 | 248 | 0 | 135 | 54,44% | 2052,00 | 3009953 | 1,3834 | 248/244/245 | ND | S019, S096 · Chờ kiểm tra · Thiếu token 4 lượt, giá API 3 lượt |
