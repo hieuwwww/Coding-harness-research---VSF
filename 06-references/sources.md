@@ -24,8 +24,8 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S020 | FrontierHarness | [Summary](https://frontierharness.org/api/summary) | v1.1 | 2026-12-18 | study.about: chấm điểm và giá Harbor hoặc ước tính | RQ3–4 | |
 | S021 | FrontierHarness | [Tổng hợp lượt](https://frontierharness.org/js/live.js) | v1.1 | 2026-12-18 | runSec, pass_rate, tokens | RQ3–4 | |
 | S022 | FrontierHarness | [Leaderboard](https://frontierharness.org/js/leaderboard.js) | v1.1 | 2026-12-18 | quality: Pass rate | RQ3 | |
-| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7 và Codex CLI | E01–E05 | |
-| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Open Code và OpenAI Codex, tất cả người trả lời câu hỏi | RQ1 | |
+| S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7, Codex CLI và Claude Code | E01–E05 | |
+| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Claude Code, Open Code và OpenAI Codex, tất cả người trả lời câu hỏi | RQ1 | |
 | S027 | Anomaly | [LICENSE](https://raw.githubusercontent.com/anomalyco/opencode/v2.2.7/LICENSE) | v2.2.7 | 2026-12-18 | MIT | OpenCode | |
 | S028 | OpenAI | [README](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/README.md) | rust-v0.164.0 | 2026-12-18 | Quickstart, ChatGPT, API key, IDE, Web | Codex CLI | |
 | S029 | OpenAI | [LICENSE](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/LICENSE) | rust-v0.164.0 | 2026-12-18 | Apache License 2.0 | Codex CLI | |
@@ -45,9 +45,34 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S043 | OpenAI | [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | Hiện hành | 2026-12-18 | Data controls, FAQ về model | Codex CLI | |
 | S044 | OpenAI | [API data controls](https://developers.openai.com/api/docs/guides/your-data/) | Hiện hành | 2026-12-18 | Training, abuse monitoring logs | Codex CLI | |
 | S045 | OpenAI | [Pricing](https://developers.openai.com/codex/pricing/) | Hiện hành | 2026-12-18 | Plus, Pro, allowance, credits, API-key billing | Codex CLI | |
-| S046 | FrontierHarness | [Leaderboard · glm-5.3](https://frontierharness.org/leaderboard/v1.1/glm-5.3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E02 | |
-| S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E03 | |
-| S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E04 | |
-| S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Pass rate | E05 | |
+| S046 | FrontierHarness | [Leaderboard · glm-5.3](https://frontierharness.org/leaderboard/v1.1/glm-5.3/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E02 | |
+| S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E03 | |
+| S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E04 | |
+| S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E05 | |
+| S068 | FrontierHarness | [README repo eval](https://github.com/frontier-harness-eval/eval/blob/84a2978/README.md) | v1.1 · commit 84a2978 | 2026-12-19 | Full results, Baseten suite, Methodology | Claude Code, E01–E05 | |
+| S069 | FrontierHarness | [Cấu hình suite Baseten](https://github.com/frontier-harness-eval/eval/blob/84a2978/suites/baseten-eval.json) | v1.1 · commit 84a2978 | 2026-12-19 | Agent claude-code: version 2.1.308, ANTHROPIC_BASE_URL | Claude Code, E01–E05 | |
+| S070 | Anthropic | [Overview](https://code.claude.com/docs/en/overview) | Hiện hành | 2026-12-19 | Get started, các giao diện và tài khoản | Claude Code | |
+| S071 | Anthropic | [LICENSE](https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md) | Hiện hành | 2026-12-19 | All rights reserved, Commercial Terms | Claude Code | |
+| S072 | Anthropic | [Third-party integrations](https://code.claude.com/docs/en/third-party-integrations) | Hiện hành | 2026-12-19 | Bảng so sánh provider | Claude Code | |
+| S073 | Anthropic | [LLM gateways](https://code.claude.com/docs/en/llm-gateway) | Hiện hành | 2026-12-19 | Không hỗ trợ model ngoài Claude | Claude Code | |
+| S074 | Anthropic | [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) | Hiện hành | 2026-12-19 | Agentic loop, Tools, When context fills up, Permissions | Claude Code | |
+| S075 | Anthropic | [Permission modes](https://code.claude.com/docs/en/permission-modes) | Hiện hành | 2026-12-19 | Bảng chế độ, Which mode a session starts in | Claude Code | |
+| S076 | Anthropic | [Large codebases](https://code.claude.com/docs/en/large-codebases) | Hiện hành | 2026-12-19 | MCP servers: code search, RAG index | Claude Code | |
+| S077 | Anthropic | [Subagents](https://code.claude.com/docs/en/sub-agents) | Hiện hành | 2026-12-19 | Context riêng, foreground/background | Claude Code | |
+| S078 | Anthropic | [Agent teams](https://code.claude.com/docs/en/agent-teams) | Hiện hành | 2026-12-19 | Experimental, disabled by default | Claude Code | |
+| S079 | Anthropic | [Memory](https://code.claude.com/docs/en/memory) | Hiện hành | 2026-12-19 | CLAUDE.md, AGENTS.md | Claude Code | |
+| S080 | Anthropic | [Skills](https://code.claude.com/docs/en/skills) | Hiện hành | 2026-12-19 | SKILL.md | Claude Code | |
+| S081 | Anthropic | [Hooks](https://code.claude.com/docs/en/hooks) | Hiện hành | 2026-12-19 | PreToolUse, PostToolUse | Claude Code | |
+| S082 | Anthropic | [MCP](https://code.claude.com/docs/en/mcp) | Hiện hành | 2026-12-19 | claude mcp add | Claude Code | |
+| S083 | Anthropic | [Plugins](https://code.claude.com/docs/en/plugins/overview) | Hiện hành | 2026-12-19 | Plugins overview | Claude Code | |
+| S084 | Anthropic | [Headless và Agent SDK](https://code.claude.com/docs/en/headless) | Hiện hành | 2026-12-19 | claude -p, Python, TypeScript | Claude Code | |
+| S085 | Anthropic | [GitHub Actions](https://code.claude.com/docs/en/github-actions) | Hiện hành | 2026-12-19 | claude-code-action | Claude Code | |
+| S086 | Anthropic | [Security](https://code.claude.com/docs/en/security) | Hiện hành | 2026-12-19 | Manual mode, read-only commands | Claude Code | |
+| S087 | Anthropic | [Sandboxing](https://code.claude.com/docs/en/sandboxing) | Hiện hành | 2026-12-19 | Mặc định tắt, phạm vi, cảnh báo | Claude Code | |
+| S088 | Anthropic | [Checkpointing](https://code.claude.com/docs/en/checkpointing) | Hiện hành | 2026-12-19 | Rewind, Limitations | Claude Code | |
+| S089 | Anthropic | [Data usage](https://code.claude.com/docs/en/data-usage) | Hiện hành | 2026-12-19 | Data training policy, Data retention | Claude Code | |
+| S090 | Anthropic | [Pricing](https://claude.com/pricing) | Hiện hành | 2026-12-19 | Individual, Team & Enterprise | Claude Code | |
+| S091 | Anthropic | [API pricing](https://platform.claude.com/docs/en/about-claude/pricing) | Hiện hành | 2026-12-19 | Opus 5.5, Sonnet 5.5 | Claude Code | |
+| S092 | Anthropic | [Costs](https://code.claude.com/docs/en/costs) | Hiện hành | 2026-12-19 | Chi phí trung bình, usage credits | Claude Code | |
 
 [Quy tắc trích dẫn](citation-guidelines.md) · [Danh mục benchmark](../03-benchmarks/experiments.md)
