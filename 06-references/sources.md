@@ -27,5 +27,6 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | Chọn model theo EID, OpenCode 2.2.7 | E01–E05 | |
 | S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Open Code, tất cả người trả lời câu hỏi | RQ1 | |
 | S027 | Anomaly | [LICENSE](https://raw.githubusercontent.com/anomalyco/opencode/v2.2.7/LICENSE) | v2.2.7 | 2026-12-18 | MIT | OpenCode | |
+| S028 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | complete=true, settings, harnesses: antigravity-cli 1.4.6, finished_fields, finished | Antigravity E01–E05 | |
 
 [Quy tắc trích dẫn](citation-guidelines.md) · [Danh mục benchmark](../03-benchmarks/experiments.md)
