@@ -20,12 +20,12 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S016 | Anomaly | [Troubleshooting](https://opencode.ai/docs/troubleshooting/) | V2 | 2026-12-18 | Background service | RQ2 | |
 | S017 | Anomaly | [Console](https://opencode.ai/docs/zen/) | V2 | 2026-12-18 | Pricing | OpenCode | |
 | S018 | Anomaly | [Go](https://opencode.ai/docs/go/) | V2 | 2026-12-18 | Plans, Usage limits, Privacy | OpenCode | |
-| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-18 | complete=true, settings, finished, opencode-2.2.7 và codex | E01–E05 | |
+| S019 | FrontierHarness | [Trial feed](https://frontierharness.org/api/live) | v1.1.0 · 1xhh2cu | 2026-12-19 | OpenCode/Codex 2026-12-18; complete=true, settings, finished, opencode-2.2.7, antigravity-cli 1.4.6, claude-code 2.1.308 và codex | E01–E05 | |
 | S020 | FrontierHarness | [Summary](https://frontierharness.org/api/summary) | v1.1 | 2026-12-18 | study.about: chấm điểm và giá Harbor hoặc ước tính | RQ3–4 | |
 | S021 | FrontierHarness | [Tổng hợp lượt](https://frontierharness.org/js/live.js) | v1.1 | 2026-12-18 | runSec, pass_rate, tokens | RQ3–4 | |
 | S022 | FrontierHarness | [Leaderboard](https://frontierharness.org/js/leaderboard.js) | v1.1 | 2026-12-18 | quality: Pass rate | RQ3 | |
 | S023 | FrontierHarness | [Bảng theo model](https://frontierharness.org/leaderboard/v1.1/deepseek-v4.1-flash-1017/) | v1.1 | 2026-12-18 | E01, OpenCode 2.2.7, Codex CLI và Claude Code | E01–E05 | |
-| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Claude Code, Open Code và OpenAI Codex, tất cả người trả lời câu hỏi | RQ1 | |
+| S026 | Stack Overflow | [AI coding agents](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent) | 2026.1 | 2026-12-18 | Used → Claude Code, Open Code và OpenAI Codex, Google Antigravity, tất cả người trả lời câu hỏi | RQ1 | |
 | S027 | Anomaly | [LICENSE](https://raw.githubusercontent.com/anomalyco/opencode/v2.2.7/LICENSE) | v2.2.7 | 2026-12-18 | MIT | OpenCode | |
 | S028 | OpenAI | [README](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/README.md) | rust-v0.164.0 | 2026-12-18 | Quickstart, ChatGPT, API key, IDE, Web | Codex CLI | |
 | S029 | OpenAI | [LICENSE](https://raw.githubusercontent.com/openai/codex/rust-v0.164.0/LICENSE) | rust-v0.164.0 | 2026-12-18 | Apache License 2.0 | Codex CLI | |
@@ -49,6 +49,24 @@ Mỗi URL và phiên bản tài liệu có một mã `Snnn` duy nhất. Tìm tr�
 | S047 | FrontierHarness | [Leaderboard · glm-5.3-flash](https://frontierharness.org/leaderboard/v1.1/glm-5.3-flash/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E03 | |
 | S048 | FrontierHarness | [Leaderboard · kimi-k3](https://frontierharness.org/leaderboard/v1.1/kimi-k3/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E04 | |
 | S049 | FrontierHarness | [Leaderboard · muse-spark-open](https://frontierharness.org/leaderboard/v1.1/muse-spark-open/) | v1.1 | 2026-12-18 | Codex CLI, Claude Code, Pass rate | E05 | |
+| S050 | Google | [Introducing Google Antigravity CLI](https://antigravity.google/blog/introducing-google-antigravity-cli/) | Giới thiệu | 2026-12-19 | Shared harness | Antigravity / RQ2–4 | |
+| S051 | Google | [CLI changelog](https://antigravity.google/docs/changelog/?tab=cli) | 1.4.6 (2026-10-23), các bản sau | 2026-12-19 | v1.4.6, v1.5.5, v1.5.14, v1.5.19 | Antigravity / RQ2–4 | |
+| S052 | Google | [Choose a model](https://antigravity.google/docs/models/) | Hiện hành | 2026-12-19 | Reasoning model, Orchestrator | Antigravity / RQ2–4 | |
+| S053 | Google | [Authenticate](https://antigravity.google/docs/install/?tab=cli) | Hiện hành | 2026-12-19 | Using a Gemini API key, custom endpoint | Antigravity / RQ2–4 | |
+| S054 | Google | [How AI agents work](https://antigravity.google/docs/learn/how-agents-work/) | Hiện hành | 2026-12-19 | Agent loop, tool calls, verification | Antigravity / RQ2–4 | |
+| S055 | Google | [Context windows and tokens](https://antigravity.google/docs/learn/context-and-tokens/) | Hiện hành | 2026-12-19 | Keep long sessions sharp, CLI | Antigravity / RQ2–4 | |
+| S056 | Google | [Custom subagents](https://antigravity.google/docs/subagents/?app=cli) | Hiện hành | 2026-12-19 | Asynchronous execution model, /agents | Antigravity / RQ2–4 | |
+| S057 | Google | [Customization discovery](https://antigravity.google/docs/customization-discovery/?tab=cli) | Hiện hành | 2026-12-19 | Workspace and personal paths, plugins | Antigravity / RQ2–4 | |
+| S058 | Google | [MCP](https://antigravity.google/docs/cli/mcp/) | Hiện hành | 2026-12-19 | MCP permissions and access control | Antigravity / RQ2–4 | |
+| S059 | Google | [Headless mode](https://antigravity.google/docs/cli/headless/) | Hiện hành | 2026-12-19 | agy -p, JSON output | Antigravity / RQ2–4 | |
+| S060 | Google | [Agent permissions](https://antigravity.google/docs/agent-permissions/) | Hiện hành | 2026-12-19 | CLI fine-grained permissions, execution modes | Antigravity / RQ2–4 | |
+| S061 | Google | [CLI feature overview](https://antigravity.google/docs/features/?tab=cli) | Hiện hành | 2026-12-19 | Antigravity CLI, terminal sandbox | Antigravity / RQ2–4 | |
+| S062 | Google | [FAQ](https://antigravity.google/docs/faq/) | Hiện hành | 2026-12-19 | Data collection, third-party software | Antigravity / RQ2–4 | |
+| S063 | Google Cloud | [Choosing your surface](https://cloud.google.com/blog/topics/developers-practitioners/choosing-your-surface-antigravity-20-antigravity-cli-antigravity-ide-or-antigravity-sdk) | Giới thiệu | 2026-12-19 | CLI, SDK, shared harness | Antigravity / RQ2–4 | |
+| S064 | Google | [CLI commands](https://antigravity.google/docs/cli/reference/) | Hiện hành | 2026-12-19 | /tasks, /agents, /model, slash commands | Antigravity / RQ2–4 | |
+| S065 | Google | [Managing conversations](https://antigravity.google/docs/cli/conversations/) | Hiện hành | 2026-12-19 | Rewind, compact | Antigravity / RQ2–4 | |
+| S066 | Google | [Plans](https://antigravity.google/docs/plans/) | Hiện hành | 2026-12-19 | Baseline quota, overages, BYOK, organization terms | Antigravity / RQ2–4 | |
+| S067 | Google | [Changes to Antigravity plans](https://antigravity.google/blog/changes-to-antigravity-plans/) | Bài công bố giá | 2026-12-19 | USD/month Pro, Ultra tiers | Antigravity / RQ2–4 | |
 | S068 | FrontierHarness | [README repo eval](https://github.com/frontier-harness-eval/eval/blob/84a2978/README.md) | v1.1 · commit 84a2978 | 2026-12-19 | Full results, Baseten suite, Methodology | Claude Code, E01–E05 | |
 | S069 | FrontierHarness | [Cấu hình suite Baseten](https://github.com/frontier-harness-eval/eval/blob/84a2978/suites/baseten-eval.json) | v1.1 · commit 84a2978 | 2026-12-19 | Agent claude-code: version 2.1.308, ANTHROPIC_BASE_URL | Claude Code, E01–E05 | |
 | S070 | Anthropic | [Overview](https://code.claude.com/docs/en/overview) | Hiện hành | 2026-12-19 | Get started, các giao diện và tài khoản | Claude Code | |
