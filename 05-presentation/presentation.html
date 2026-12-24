@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Model, Different Harness</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#667085; --paper:#f7f8fb; --card:#ffffff;
+      --blue:#3b82f6; --cyan:#06b6d4; --violet:#7c3aed; --green:#10b981;
+      --orange:#f59e0b; --red:#ef4444; --line:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#0b1020;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;overflow:hidden}
+    #stage{height:100vh;width:100vw;display:flex;align-items:center;justify-content:center}
+    .deck{width:min(100vw,177.777vh);height:min(56.25vw,100vh);aspect-ratio:16/9;position:relative;background:var(--paper);overflow:hidden}
+    .slide{position:absolute;inset:0;padding:54px 68px 44px;display:none}
+    .slide.active{display:flex;flex-direction:column;animation:in .28s ease-out}
+    @keyframes in{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:58px;letter-spacing:-2.5px;line-height:1.04;margin-bottom:18px}
+    h2{font-size:39px;letter-spacing:-1.2px;margin:0 0 24px}
+    h3{font-size:22px;margin-bottom:10px}
+    p{font-size:21px;line-height:1.42}
+    .eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:2.2px;font-weight:800;color:var(--blue);margin-bottom:14px}
+    .muted{color:var(--muted)}
+    .source{position:absolute;bottom:18px;left:68px;font-size:11px;color:#8a94a6}
+    .page{position:absolute;bottom:18px;right:68px;font-size:12px;color:#8a94a6;font-weight:700}
+    .timer{position:absolute;top:18px;right:68px;font-size:12px;color:#98a2b3;font-variant-numeric:tabular-nums}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(23,32,51,.05)}
+    .kicker{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .big{font-size:44px;font-weight:850;letter-spacing:-1.5px}
+    .accent{color:var(--blue)}
+    .tag{display:inline-block;padding:7px 10px;border-radius:999px;background:#eef4ff;color:#3157a8;font-weight:800;font-size:12px;margin:4px 4px 0 0}
+    .tag.green{background:#ecfdf5;color:#087f5b}.tag.orange{background:#fff7ed;color:#b45309}.tag.red{background:#fef2f2;color:#b91c1c}
+    .hero{justify-content:center;background:linear-gradient(135deg,#f8fafc 0%,#eef4ff 100%)}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;bottom:-210px;background:radial-gradient(circle,#dbeafe 0 36%,#c4b5fd 37% 38%,transparent 39%)}
+    .hero h1{max-width:900px}
+    .hero .subtitle{max-width:760px;font-size:24px;color:#4b5563}
+    .flow{display:flex;align-items:center;justify-content:center;gap:18px;margin:auto 0}
+    .node{width:180px;height:145px;border-radius:18px;background:white;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:19px;box-shadow:0 10px 26px rgba(23,32,51,.07)}
+    .node small{display:block;margin-top:8px;color:var(--muted);font-weight:600;line-height:1.25}
+    .arrow{font-size:30px;color:#94a3b8}
+    .harness-row{display:grid;grid-template-columns:1.45fr .8fr 1fr .9fr;align-items:center;border-bottom:1px solid var(--line);min-height:65px;font-size:16px}
+    .harness-row.head{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:800;min-height:38px}
+    .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px}
+    .matrix{width:100%;border-collapse:collapse;font-size:14px}
+    .matrix th,.matrix td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left}
+    .matrix th{font-size:12px;color:var(--muted);text-transform:uppercase}
+    .yes{color:#059669;font-weight:900}.config{color:#b45309;font-weight:900}.na{color:#94a3b8;font-weight:900}
+    .bars{display:flex;flex-direction:column;gap:9px}
+    .barrow{display:grid;grid-template-columns:150px 1fr 65px;align-items:center;gap:12px;font-size:14px}
+    .track{height:22px;background:#edf0f5;border-radius:6px;overflow:hidden}
+    .fill{height:100%;border-radius:6px}
+    .score{font-weight:850;text-align:right}
+    .chart-wrap{height:310px;display:flex;align-items:flex-end;gap:12px;border-left:2px solid #aab3c1;border-bottom:2px solid #aab3c1;padding:18px 10px 0}
+    .cluster{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+    .bar{width:22%;border-radius:6px 6px 0 0;position:relative}
+    .bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800}
+    .xlabs{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:12px;padding:8px 0}
+    .legend{display:flex;gap:14px;font-size:12px;flex-wrap:wrap}
+    .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+    .dual{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .metric-chart{height:200px;border-left:1px solid #b4bdca;border-bottom:1px solid #b4bdca;padding:12px 8px 0;display:flex;align-items:flex-end;justify-content:space-around}
+    .vbar{width:32px;border-radius:5px 5px 0 0}
+    .metric-lab{display:flex;justify-content:space-around;font-size:9px;margin-top:7px}
+    .scatter{height:290px;border-left:1px solid #b4bdca;border-bottom:1px solid #b4bdca;position:relative;margin:10px 18px 20px 44px}
+    .point{position:absolute;width:14px;height:14px;border-radius:50%;transform:translate(-50%,50%)}
+    .point-label{position:absolute;font-size:10px;transform:translate(8px,-17px);white-space:nowrap}
+    .rankrow{display:grid;grid-template-columns:70px repeat(5,1fr);align-items:center;border-bottom:1px solid var(--line);min-height:64px;font-size:13px;text-align:center}
+    .rankrow.head{min-height:38px;color:var(--muted);font-weight:800;text-transform:uppercase}
+    .medal{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#edf2ff;font-weight:900;color:#3157a8}
+    .takeaway{border-left:5px solid var(--blue);padding:10px 16px;background:white;border-radius:8px;margin:10px 0;font-size:17px}
+    #notes{position:absolute;right:0;top:0;width:360px;height:100%;background:#111827;color:white;z-index:20;padding:26px 24px;transform:translateX(100%);transition:.25s;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+    #notes.open{transform:none}
+    #notes h3{color:#93c5fd}#notes p{font-size:16px}
+    .controls{position:absolute;left:20px;bottom:14px;z-index:30;display:flex;gap:6px;opacity:.18;transition:.2s}
+    .controls:hover{opacity:1}
+    .controls button{border:0;border-radius:8px;background:#111827;color:white;width:38px;height:32px;cursor:pointer}
+  </style>
+</head>
+<body>
+<div id="stage"><main class="deck">
+
+<section class="slide active hero" data-time="30" data-note="Mở bằng câu hỏi: nếu giữ nguyên model và task, harness khác nhau tới đâu? Bài không xếp hạng LLM.">
+  <div class="eyebrow">Nghiên cứu &amp; benchmark · 19/12/2026</div>
+  <h1>Same Model,<br><span class="accent">Different Harness</span></h1>
+  <p class="subtitle">So sánh 6 AI coding agents trên kiến trúc, phổ biến, hiệu năng, thời gian và chi phí.</p>
+  <div style="display:flex;gap:12px;margin-top:14px"><span class="tag">6 harness</span><span class="tag green">5 model</span><span class="tag orange">1.240 lượt / harness</span></div>
+  <div class="source">Bộ khung: Coding Harness Research — VSF</div><div class="page">1 / 11</div>
+</section>
+
+<section class="slide" data-time="90" data-note="Theo dõi yêu cầu: model quyết định văn bản, harness điều phối công cụ và môi trường; verifier mới cho kết quả pass/fail.">
+  <div class="eyebrow">Phạm vi nghiên cứu</div>
+  <h2>Harness là lớp điều phối, không phải model</h2>
+  <div class="flow">
+    <div class="node">👤 Prompt<small>Yêu cầu mã</small></div><div class="arrow">→</div>
+    <div class="node" style="border-top:5px solid #3b82f6">🧭 Harness<small>Agent loop · tools · quyền · ngữ cảnh</small></div><div class="arrow">→</div>
+    <div class="node" style="border-top:5px solid #7c3aed">🧠 LLM<small>Inference · plan · code</small></div><div class="arrow">→</div>
+    <div class="node" style="border-top:5px solid #10b981">🧪 Environment<small>Terminal · workspace · verifier</small></div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="card"><div class="kicker">Giữ cố định</div><p style="margin:8px 0 0"><b>Model, task, provider, effort</b> trong từng thí nghiệm.</p></div>
+    <div class="card"><div class="kicker">Thay đổi</div><p style="margin:8px 0 0"><b>Phiên bản và giao diện harness</b> đang so sánh.</p></div>
+    <div class="card"><div class="kicker">Đơn vị</div><p style="margin:8px 0 0"><b>Một sản phẩm ở một phiên bản</b>, không gộp IDE hoặc dịch vụ cloud.</p></div>
+  </div>
+  <div class="source">S019–S023 · 01-research-design/overview.md</div><div class="page">2 / 11</div>
+</section>
+
+<section class="slide" data-time="120" data-note="Làm rõ đây là 6 CLI ở các phiên bản benchmark. Copilot CLI có 1.240 lượt; phí sản phẩm không đồng nhất với giá API benchmark.">
+  <div class="eyebrow">Đối tượng so sánh</div>
+  <h2>Sáu harness, sáu giao diện terminal</h2>
+  <div class="harness-row head"><div>Harness</div><div>Phiên bản benchmark</div><div>Giao diện / quyền</div><div>Nguồn mở</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#ef4444"></span><b>Claude Code</b></div><div>2.1.308</div><div>CLI / manual hoặc sandbox</div><div>Không công khai nguồn</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#10b981"></span><b>Codex CLI</b></div><div>0.164.0</div><div>CLI / workspace-write</div><div>Có</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#f59e0b"></span><b>Antigravity</b></div><div>1.4.6</div><div>CLI / ask–allow–deny</div><div>ND</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#06b6d4"></span><b>OpenCode</b></div><div>2.2.7</div><div>CLI / allow–ask–deny</div><div>Có</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#7c3aed"></span><b>Hermes Agent</b></div><div>0.22.5</div><div>CLI / Docker hoặc yolo</div><div>Có</div></div>
+  <div class="harness-row"><div><span class="dot" style="background:#3b82f6"></span><b>GitHub Copilot CLI</b></div><div>1.0.103</div><div>CLI / manual–autopilot</div><div>Không công khai nguồn</div></div>
+  <div class="source">Ma trận kiến trúc · hồ sơ mục 1 và 5 · S001, S019, S030, S051, S068, S109</div><div class="page">3 / 11</div>
+</section>
+
+<section class="slide" data-time="120" data-note="Hai điểm khác biệt quan trọng: repo context và permission model. ND nghĩa chưa có dữ liệu, không phải không hỗ trợ.">
+  <div class="eyebrow">RQ2 · Kiến trúc</div>
+  <h2>Hai cơ chế tạo khác biệt thực tế</h2>
+  <table class="matrix">
+    <thead><tr><th>Hỗ trợ</th><th>Copilot CLI</th><th>Claude</th><th>Codex</th><th>Antigravity</th><th>OpenCode</th><th>Hermes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Index / đọc repo</b></td><td class="config">LSP C</td><td class="config">MCP P</td><td class="yes">Shell</td><td class="yes">Workspace</td><td class="yes">glob/grep</td><td class="yes">search</td></tr>
+      <tr><td><b>MCP</b></td><td class="yes">Có sẵn</td><td class="config">Cần bật</td><td class="config">Cần bật</td><td class="config">Cần cấu hình</td><td class="config">Cần kết nối</td><td class="config">Cần cấu hình</td></tr>
+      <tr><td><b>Instructions</b></td><td class="yes">copilot/AGENTS</td><td class="yes">CLAUDE/AGENTS</td><td class="yes">AGENTS</td><td class="yes">AGENTS/GEMINI</td><td class="yes">AGENTS</td><td class="yes">.hermes/AGENTS</td></tr>
+      <tr><td><b>Multi-agent</b></td><td class="config">Subagent</td><td class="yes">Subagent</td><td class="yes">Subagent</td><td class="yes">Agent/task</td><td class="yes">Session con</td><td class="yes">delegate_task</td></tr>
+      <tr><td><b>Sandbox mặc định</b></td><td class="config">Theo OS</td><td class="config">Tùy cấu hình</td><td class="yes">workspace-write</td><td class="config">Ask/allow</td><td class="na">ND</td><td class="config">Docker tùy chọn</td></tr>
+      <tr><td><b>Session / hoàn tác</b></td><td class="yes">fork/rewind</td><td class="yes">/rewind</td><td class="na">ND</td><td class="yes">/rewind</td><td class="yes">/undo</td><td class="config">checkpoint</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:14px"><span class="tag green">✓ mặc định / đã xác nhận</span><span class="tag orange">C cần bật</span><span class="tag">P qua plugin</span><span class="tag red">ND chưa đủ dữ liệu</span></div>
+  <div class="source">04-analysis/comparison-matrix.md · S030, S089, S112, S117</div><div class="page">4 / 11</div>
+</section>
+
+<section class="slide" data-time="60" data-note="Chốt đây là đối chiếu feed đã hoàn tất, không phải chạy lại benchmark. E01–E05 thay model; mỗi model có 62 task và 4 lượt mỗi task.">
+  <div class="eyebrow">Thiết kế thí nghiệm</div>
+  <h2>Năm thí nghiệm · cùng mẫu task</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><div class="kicker">E01</div><div class="big">DeepSeek</div><p>V4.1-Flash · Baseten · max</p></div>
+    <div class="card"><div class="kicker">E02 / E03</div><div class="big">GLM-5.3</div><p>Thường &amp; Flash · Baseten · max</p></div>
+    <div class="card"><div class="kicker">E04 / E05</div><div class="big">Kimi / Muse</div><p>K3 &amp; Spark Open · Baseten · max</p></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><div class="kicker">Cố định</div><p style="font-size:18px;margin-bottom:0">62 task × 4 lượt<br><b>248 lượt/EID/harness</b><br>Timeout theo task · thang pass 0–100%</p></div>
+    <div class="card"><div class="kicker">Ngoại lệ</div><p style="font-size:18px;margin-bottom:0">0 infra; `lookup` ở Copilot được tính <b>fail</b> theo quy tắc leaderboard, nhưng vẫn thuộc mẫu 248 lượt.</p></div>
+  </div>
+  <div class="source">03-benchmarks/experiments.md · FrontierHarness v1.1.0 · S019–S023</div><div class="page">5 / 11</div>
+</section>
+
+<section class="slide" data-time="60" data-note="Copilot dẫn ở mức sản phẩm, nhưng không thể suy ra riêng CLI. OpenCode và Antigravity cũng chỉ là nhãn sản phẩm.">
+  <div class="eyebrow">RQ1 · Phổ biến</div>
+  <h2>Khảo sát không tách giao diện CLI</h2>
+  <div class="grid2" style="align-items:center">
+    <div class="bars" style="gap:18px">
+      <div class="barrow"><b>GitHub Copilot</b><div class="track"><div class="fill" style="width:58.7%;background:#3b82f6"></div></div><div class="score">58,7%</div></div>
+      <div class="barrow"><b>Antigravity</b><div class="track"><div class="fill" style="width:16%;background:#f59e0b"></div></div><div class="score">16,0%</div></div>
+      <div class="barrow"><b>OpenCode</b><div class="track"><div class="fill" style="width:13.6%;background:#06b6d4"></div></div><div class="score">13,6%</div></div>
+      <div class="barrow" style="color:#98a2b3"><b>Claude / Codex / Hermes</b><div class="track"><div class="fill" style="width:0;background:#cbd5e1"></div></div><div class="score">ND</div></div>
+    </div>
+    <div class="card">
+      <div class="kicker">Điều kiện khảo sát</div>
+      <div class="big accent">7.196 / 12.255</div>
+      <p>Stack Overflow Developer Survey 2026 · AI coding agents · “Used” trong 12 tháng · nhiều lựa chọn.</p>
+      <div class="takeaway"><b>Không thể suy ra tỷ lệ riêng Copilot CLI.</b></div>
+    </div>
+  </div>
+  <div class="source">Stack Overflow 2026 · S026, S124 · 04-analysis/RQ1-popularity.md</div><div class="page">6 / 11</div>
+</section>
+
+<section class="slide" data-time="150" data-note="Điểm Copilot dao động 54,44–58,87%. Không phải khoảng cách lớn nhưng ổn định ở nhóm giữa. Cẩn thận ở giá trị thiếu và lookup.">
+  <div class="eyebrow">RQ3 · Performance</div>
+  <h2>Điểm pass theo model</h2>
+  <div class="chart-wrap">
+    <div class="cluster"><div class="bar" style="height:68.15%;background:#ef4444"><span>68</span></div><div class="bar" style="height:69.35%;background:#10b981"><span>69</span></div><div class="bar" style="height:58.87%;background:#f59e0b"><span>59</span></div><div class="bar" style="height:67.74%;background:#06b6d4"><span>68</span></div><div class="bar" style="height:62.5%;background:#7c3aed"><span>63</span></div><div class="bar" style="height:58.47%;background:#3b82f6"><span>58</span></div></div>
+    <div class="cluster"><div class="bar" style="height:54.44%;background:#ef4444"><span>54</span></div><div class="bar" style="height:58.06%;background:#10b981"><span>58</span></div><div class="bar" style="height:54.44%;background:#f59e0b"><span>54</span></div><div class="bar" style="height:52.02%;background:#06b6d4"><span>52</span></div><div class="bar" style="height:57.66%;background:#7c3aed"><span>58</span></div><div class="bar" style="height:54.84%;background:#3b82f6"><span>55</span></div></div>
+    <div class="cluster"><div class="bar" style="height:56.85%;background:#ef4444"><span>57</span></div><div class="bar" style="height:59.27%;background:#10b981"><span>59</span></div><div class="bar" style="height:55.65%;background:#f59e0b"><span>56</span></div><div class="bar" style="height:55.65%;background:#06b6d4"><span>56</span></div><div class="bar" style="height:60.89%;background:#7c3aed"><span>61</span></div><div class="bar" style="height:58.87%;background:#3b82f6"><span>59</span></div></div>
+    <div class="cluster"><div class="bar" style="height:62.1%;background:#ef4444"><span>62</span></div><div class="bar" style="height:63.71%;background:#10b981"><span>64</span></div><div class="bar" style="height:56.85%;background:#f59e0b"><span>57</span></div><div class="bar" style="height:62.1%;background:#06b6d4"><span>62</span></div><div class="bar" style="height:60.89%;background:#7c3aed"><span>61</span></div><div class="bar" style="height:58.06%;background:#3b82f6"><span>58</span></div></div>
+    <div class="cluster"><div class="bar" style="height:52.82%;background:#ef4444"><span>53</span></div><div class="bar" style="height:57.66%;background:#10b981"><span>58</span></div><div class="bar" style="height:50.81%;background:#f59e0b"><span>51</span></div><div class="bar" style="height:63.31%;background:#06b6d4"><span>63</span></div><div class="bar" style="height:57.66%;background:#7c3aed"><span>58</span></div><div class="bar" style="height:54.44%;background:#3b82f6"><span>54</span></div></div>
+  </div>
+  <div class="xlabs"><b>E01<br>DeepSeek</b><b>E02<br>GLM-5.3</b><b>E03<br>GLM-5.3 Flash</b><b>E04<br>Kimi-K3</b><b>E05<br>Muse Spark</b></div>
+  <div class="legend"><span><i class="swatch" style="background:#ef4444"></i>Claude</span><span><i class="swatch" style="background:#10b981"></i>Codex</span><span><i class="swatch" style="background:#f59e0b"></i>Antigravity</span><span><i class="swatch" style="background:#06b6d4"></i>OpenCode</span><span><i class="swatch" style="background:#7c3aed"></i>Hermes</span><span><i class="swatch" style="background:#3b82f6"></i>Copilot</span></div>
+  <div class="source">03-benchmarks/results.md · 248 lượt/EID/harness · pass = 100 × pass / valid</div><div class="page">7 / 11</div>
+</section>
+
+<section class="slide" data-time="90" data-note="Dùng trung bình các 248 lượt. Copilot dùng ít token hơn nhưng không nhất thiết nhanh hơn. Thời gian chứa agent và verifier.">
+  <div class="eyebrow">RQ4 · Thời gian &amp; token</div>
+  <h2>Copilot tiết kiệm token, không nhất thiết thời gian</h2>
+  <div class="dual">
+    <div class="card"><h3>Giây trung bình / lượt</h3><div class="metric-chart">
+      <div class="vbar" style="height:77%;background:#ef4444"></div><div class="vbar" style="height:62%;background:#10b981"></div><div class="vbar" style="height:86%;background:#f59e0b"></div><div class="vbar" style="height:62%;background:#06b6d4"></div><div class="vbar" style="height:85%;background:#7c3aed"></div><div class="vbar" style="height:83%;background:#3b82f6"></div>
+    </div><div class="metric-lab"><span>Claude<br><b>2476</b></span><span>Codex<br><b>1607</b></span><span>Antigr.<br><b>2206</b></span><span>Open<br><b>1503</b></span><span>Hermes<br><b>2100</b></span><span><b>Copilot<br>2206</b></span></div></div>
+    <div class="card"><h3>Triệu token / lượt</h3><div class="metric-chart">
+      <div class="vbar" style="height:93%;background:#ef4444"></div><div class="vbar" style="height:78%;background:#10b981"></div><div class="vbar" style="height:100%;background:#f59e0b"></div><div class="vbar" style="height:54%;background:#06b6d4"></div><div class="vbar" style="height:71%;background:#7c3aed"></div><div class="vbar" style="height:46%;background:#3b82f6"></div>
+    </div><div class="metric-lab"><span>Claude<br><b>4,03</b></span><span>Codex<br><b>3,02</b></span><span>Antigr.<br><b>4,87</b></span><span>Open<br><b>2,58</b></span><span>Hermes<br><b>3,07</b></span><span><b>Copilot<br>2,24</b></span></div></div>
+  </div>
+  <div class="takeaway" style="margin-top:16px">Copilot: <b>~2.206 giây</b> và <b>~2,24M token</b> trung bình mỗi lượt trên 5 model.</div>
+  <div class="source">03-benchmarks/results.md · Trung bình mẫu n=248; một số lượt thiếu token/cost</div><div class="page">8 / 11</div>
+</section>
+
+<section class="slide" data-time="90" data-note="Đây là API cost, không phải tổng chi phí sở hữu. Copilot giá trung bình cao hơn ở một số model. Không có ngưỡng ngân sách cố định trong repo.">
+  <div class="eyebrow">RQ4 · Chi phí API</div>
+  <h2>Giá tăng mạnh ở E02 và E05</h2>
+  <div class="grid2" style="align-items:center">
+    <div class="scatter">
+      <div style="position:absolute;left:-38px;top:-8px;font-size:11px">Pass %</div>
+      <div style="position:absolute;left:-28px;bottom:56px;font-size:10px">55</div><div style="position:absolute;left:-28px;bottom:180px;font-size:10px">65</div>
+      <div class="point" style="left:18%;bottom:18%;background:#06b6d4"><span class="point-label">Open E02 · 52%</span></div>
+      <div class="point" style="left:24%;bottom:30%;background:#3b82f6"><span class="point-label">Copilot E02 · 55%</span></div>
+      <div class="point" style="left:39%;bottom:32%;background:#3b82f6"><span class="point-label">Copilot E05 · 54%</span></div>
+      <div class="point" style="left:72%;bottom:42%;background:#10b981"><span class="point-label">Codex E05 · 58%</span></div>
+      <div class="point" style="left:82%;bottom:48%;background:#06b6d4"><span class="point-label">Open E05 · 63%</span></div>
+      <div class="point" style="left:94%;bottom:32%;background:#ef4444"><span class="point-label">Claude E05 · 53%</span></div>
+    </div>
+    <div class="card">
+      <div class="kicker">Copilot · USD API/lượt</div>
+      <div class="big accent">$0,769</div><p>Trung bình 5 thí nghiệm</p>
+      <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+        <p><b>E02:</b> $0,9597 · 54,84%</p>
+        <p><b>E05:</b> $1,3834 · 54,44%</p>
+        <p class="muted" style="margin-bottom:0">Khuyến nghị theo ngưỡng cần do repo; chưa có lựa chọn thỏa ngưỡng.</p>
+      </div>
+    </div>
+  </div>
+  <div class="source">USD API/lượt là chi phí inference theo feed, không gồm subscription hoặc sandbox · S019–S023</div><div class="page">9 / 11</div>
+</section>
+
+<section class="slide" data-time="60" data-note="Thứ hạng Copilot thay đổi nhẹ. Không kết luận duy nhất Copilot thắng hoặc thua vì có lookup và dữ liệu thiếu.">
+  <div class="eyebrow">RQ3 · Thứ hạng</div>
+  <h2>Thứ hạng Copilot qua năm model</h2>
+  <div class="rankrow head"><div>EID</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+  <div class="rankrow"><div><b>E01</b></div><div><span class="medal">C</span></div><div>O</div><div>H</div><div>A</div><div><b>Copilot</b></div></div>
+  <div class="rankrow"><div><b>E02</b></div><div><span class="medal">Cd</span></div><div>H</div><div>Cl</div><div>A = O</div><div><b>Copilot</b></div></div>
+  <div class="rankrow"><div><b>E03</b></div><div><span class="medal">Cd</span></div><div>H</div><div><b>Copilot</b></div><div>Cl / A / O</div><div>—</div></div>
+  <div class="rankrow"><div><b>E04</b></div><div><span class="medal">Cd</span></div><div>Cl = O</div><div>H</div><div><b>Copilot</b></div><div>A</div></div>
+  <div class="rankrow"><div><b>E05</b></div><div><span class="medal">O</span></div><div>Cd = H</div><div>Cl = Copilot</div><div>A</div><div>—</div></div>
+  <p style="font-size:13px;margin:12px 0 0">C = Claude · Cd = Codex · A = Antigravity · O = OpenCode · H = Hermes · Copilot = GitHub Copilot CLI</p>
+  <div class="takeaway" style="margin-top:12px">Copilot: <b>3/5 ~ hạng 4–5</b>; E03 là một điểm tương đối tốt hơn. Không có harness dẫn đầu ở mọi model.</div>
+  <div class="source">04-analysis/RQ3-performance.md · thứ bậc rút gọn; hòa giữ nguyên</div><div class="page">10 / 11</div>
+</section>
+
+<section class="slide" data-time="90" data-note="Kết luận theo nhu cầu, không tuyên bố harness thắng chung cuộc. Nêu rõ quy trình chọn: chất lượng, latency, cost, quyền, ecosystem.">
+  <div class="eyebrow">Kết luận &amp; khuyến nghị</div>
+  <h2>Chọn harness theo trọng số của nhu cầu</h2>
+  <div class="grid3">
+    <div class="card"><div class="kicker">Tích hợp GitHub</div><div class="big accent">Copilot CLI</div><p>Điểm mạnh: MCP sẵn, session sync, SDK/headless, quyền &amp; sandbox tùy OS.</p><span class="tag orange">Trade-off: quota và vendor lock-in</span></div>
+    <div class="card"><div class="kicker">Latency / token thấp</div><div class="big">OpenCode / Codex</div><p>OpenCode có thời gian trung bình thấp; Codex ổn định ở 5 model và dẫn một số thí nghiệm.</p><span class="tag green">Cần đối chiếu lookup</span></div>
+    <div class="card"><div class="kicker">Kiểm soát mở</div><div class="big">Hermes / OpenCode</div><p>Mã nguồn/mô hình triển khai mở có thể dễ audit; kiểm tra sandbox và dữ liệu phiên.</p><span class="tag">Theo nhu cầu tổ chức</span></div>
+  </div>
+  <div style="margin-top:18px">
+    <div class="takeaway"><b>Trả lời RQ1:</b> Copilot dẫn adoption ở cấp sản phẩm, nhưng không có bằng chứng CLI riêng.</div>
+    <div class="takeaway"><b>Trả lời RQ2–RQ4:</b> kiến trúc, quyền, tốc độ và chi phí tạo trade-off; điểm thay đổi theo model.</div>
+  </div>
+  <div class="source">Giới hạn: 1.240 lượt/harness · một feed · không chạy lại · không quy chi phí sở hữu · không chắc chênh điểm có ý nghĩa thống kê</div><div class="page">11 / 11</div>
+</section>
+
+<aside id="notes"><div class="eyebrow">Ghi chú diễn giả</div><h3 id="note-time">Slide 1 · 00:30</h3><p id="note-text"></p></aside>
+<div class="controls"><button id="prev" title="Slide trước">←</button><button id="next" title="Slide tiếp">→</button><button id="toggleNotes" title="Ghi chú">N</button></div>
+</main></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const notes=document.getElementById('notes');
+  let current=0, elapsed=0;
+  function show(i){
+    current=(i+slides.length)%slides.length;
+    slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+    let remaining=[...slides].slice(0,current).reduce((a,s)=>a+Number(s.dataset.time||0),0)+1;
+    document.getElementById('note-time').textContent=`Slide ${current+1} · ${format(remaining)} tổng tích lũy`;
+    document.getElementById('note-text').textContent=slides[current].dataset.note||'';
+  }
+  function format(s){const m=Math.floor(s/60),r=s%60;return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`}
+  document.getElementById('prev').onclick=()=>show(current-1);
+  document.getElementById('next').onclick=()=>show(current+1);
+  document.getElementById('toggleNotes').onclick=()=>notes.classList.toggle('open');
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(current+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(current-1);
+    if(e.key.toLowerCase()==='n')notes.classList.toggle('open');
+    if(e.key==='Escape')notes.classList.remove('open');
+  });
+  show(0);
+</script>
+</body>
+</html>
